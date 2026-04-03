@@ -258,7 +258,7 @@ var util = require('util')
         cors(options)(req, res, next);
       });
 
-      it('includes Vary header for specific origins', function (done) {
+      it('does not include Vary header for static string origins', function (done) {
         // arrange
         var req, res, next, options;
         options = {
@@ -268,7 +268,7 @@ var util = require('util')
         res = fakeResponse();
         next = function () {
           // assert
-          assert.equal(res.getHeader('Vary'), 'Origin')
+          assert.equal(res.getHeader('Vary'), undefined)
           done();
         };
 
@@ -276,7 +276,7 @@ var util = require('util')
         cors(options)(req, res, next);
       });
 
-      it('appends to an existing Vary header', function (done) {
+      it('does not append Vary for static string origins', function (done) {
         // arrange
         var req, res, next, options;
         options = {
@@ -287,7 +287,7 @@ var util = require('util')
         res.setHeader('Vary', 'Foo');
         next = function () {
           // assert
-          assert.equal(res.getHeader('Vary'), 'Foo, Origin')
+          assert.equal(res.getHeader('Vary'), 'Foo')
           done();
         };
 
